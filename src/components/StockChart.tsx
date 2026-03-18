@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createChart, ColorType, LineSeries } from "lightweight-charts";
+import { createChart, ColorType, LineSeries, CrosshairMode } from "lightweight-charts";
 
 interface StockChartProps {
   history: number[];
@@ -21,20 +21,37 @@ export const StockChart = ({ history, color }: StockChartProps) => {
     const chart = createChart(chartContainerRef.current, {
       layout: {
         background: { type: ColorType.Solid, color: "transparent" },
-        textColor: "transparent",
+        textColor: "#94a3b8", // slate-400
+        fontSize: 10,
+        fontFamily: "Inter, sans-serif",
       },
       grid: {
-        vertLines: { visible: false },
-        horzLines: { visible: false },
+        vertLines: { color: "#1e293b" }, // slate-800
+        horzLines: { color: "#1e293b" }, // slate-800
       },
       rightPriceScale: {
-        visible: false,
+        visible: true,
+        borderColor: "#334155", // slate-700
       },
       timeScale: {
-        visible: false,
+        visible: true,
+        borderColor: "#334155", // slate-700
+        timeVisible: true,
+        secondsVisible: true,
       },
-      handleScroll: false,
-      handleScale: false,
+      crosshair: {
+        mode: CrosshairMode.Normal,
+        vertLine: {
+          labelVisible: true,
+          color: "#475569",
+        },
+        horzLine: {
+          labelVisible: true,
+          color: "#475569",
+        },
+      },
+      handleScroll: true,
+      handleScale: true,
       width: chartContainerRef.current.clientWidth,
       height: chartContainerRef.current.clientHeight || 100,
     });
@@ -70,8 +87,10 @@ export const StockChart = ({ history, color }: StockChartProps) => {
 
   useEffect(() => {
     if (seriesRef.current && history.length > 0) {
+      const now = Math.floor(Date.now() / 1000);
       const data = history.map((price, index) => ({
-        time: index as any,
+        // Pseudo-timestamps: each point is 1 second apart in the past
+        time: (now - (history.length - index)) as any,
         value: Number(price),
       }));
       
@@ -86,7 +105,7 @@ export const StockChart = ({ history, color }: StockChartProps) => {
   return (
     <div 
       ref={chartContainerRef} 
-      className="w-full h-24 mt-1 relative overflow-hidden" 
+      className="w-full h-full mt-1 relative overflow-hidden" 
     />
   );
 };
