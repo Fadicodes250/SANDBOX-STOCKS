@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { TrendingUp, BarChart3, ShieldCheck, Zap, ArrowRight, Play, Cpu, Globe, Fingerprint } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { SplashScreen } from "@/components/SplashScreen";
 
-const containerVariants = {
+const containerVariants: any = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -16,12 +16,12 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants: any = {
   hidden: { opacity: 0, y: 30 },
   visible: { 
     opacity: 1, 
     y: 0, 
-    transition: { duration: 0.6, ease: "easeOut" } 
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } 
   },
 };
 
